@@ -219,6 +219,17 @@
     *,*::before,*::after{animation:none !important;transition:none !important}
     .reveal{opacity:1;transform:none}
   }
+
+  /* big red Steam CTA (hero) */
+  .btn-steam{--px:5px;display:inline-block;margin-top:clamp(28px,5vh,48px);text-decoration:none;
+    filter:drop-shadow(0 var(--px) 0 #5a0000) drop-shadow(0 var(--px) 0 #000) drop-shadow(0 0 28px rgba(255,0,0,.35))}
+  .btn-steam .btn-face{gap:18px;padding:20px 36px 19px 22px;font-size:clamp(15px,1.4vw,20px);letter-spacing:.1em;color:#fff;
+    background:#ff0000;
+    box-shadow:inset 0 var(--px) 0 #ff6a5c,inset var(--px) 0 0 #ff3b30,inset 0 calc(var(--px) * -1) 0 #a30000,inset calc(var(--px) * -1) 0 0 #c40000}
+  .btn-steam:hover .btn-face{background:#ff2a1f}
+  .btn-steam:active{filter:drop-shadow(0 0 0 #000)}
+  .steam-ico{width:44px;height:44px;flex:none;border-radius:50%;box-shadow:0 0 0 3px #fff}
+  @media (max-width:560px){.btn-steam .btn-face{font-size:14px;padding:16px 22px 15px 16px;gap:12px;text-align:left}.steam-ico{width:36px;height:36px}}
 </style>
 </head>
 <body>
@@ -252,6 +263,9 @@
         <h1 class="sr-only">Ranko the Reptile</h1>
         <div id="model" class="model" aria-hidden="true"></div>
         <p class="sub">An elite society is plotting mind-control upon the masses. Your name is Ranko, the protector of the Kronus Cube. Defeat anything that comes in your way.</p>
+        <a class="btn-16 btn-steam" href="#signup" id="steam-cta">
+          <span class="btn-face"><img src="/steam-logo.png" alt="" width="44" height="44" class="steam-ico">Notify me when available on Steam</span>
+        </a>
       </div>
     </div>
     <span class="scroll-line" aria-hidden="true"></span>
@@ -410,6 +424,9 @@
   const ZAP_HOOK = 'https://hooks.zapier.com/hooks/catch/20939047/4r3kfqz/';
   const form = document.getElementById('signup-form'), msg = document.getElementById('form-msg');
   const btn = form.querySelector('button[type=submit]');
+  document.getElementById('steam-cta').addEventListener('click', () => {
+    setTimeout(() => form.email.focus({ preventScroll: true }), 600);
+  });
   form.addEventListener('submit', async e => {
     e.preventDefault();
     const email = form.email.value.trim();
