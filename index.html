@@ -214,7 +214,8 @@
     header > a{display:none}
     header nav{display:flex;gap:28px;font-size:13px;letter-spacing:.08em}
     .clip .paper,.clip .label{grid-column:1 / -1 !important;order:0 !important}
-    .clip .label{margin-top:28px}
+    .clip{row-gap:clamp(36px,8vw,56px)}
+    .clip .label{margin-top:0}
     .cta-block{grid-column:1 / -1}
   }
   @media (prefers-reduced-motion:reduce){
