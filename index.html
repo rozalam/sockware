@@ -308,9 +308,7 @@
 
   <div class="rule"></div>
 
-  <!-- SIGN UP
-       The form has no backend yet. Point action="" at your email provider
-       (Mailchimp, ConvertKit, Brevo, etc.) and remove the demo handler in the script. -->
+  <!-- SIGN UP — submissions are sent to a Zapier webhook (see script below). -->
   <section id="signup" class="statement wrap">
     <div class="grid reveal">
       <div class="cta-block">
@@ -388,12 +386,30 @@
   }), { threshold: .3 });
   papers.forEach(p => vio.observe(p));
 
-  // demo sign-up handler — replace with your email provider's endpoint
+  // sign-up handler — posts to Zapier catch hook
+  const ZAP_HOOK = 'https://hooks.zapier.com/hooks/catch/20939047/4r3kfqz/';
   const form = document.getElementById('signup-form'), msg = document.getElementById('form-msg');
-  form.addEventListener('submit', e => {
+  const btn = form.querySelector('button[type=submit]');
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
     const email = form.email.value.trim();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { e.preventDefault(); msg.textContent = 'Enter a valid email address.'; return; }
-    if (!form.getAttribute('action')) { e.preventDefault(); msg.textContent = "You're on the list."; form.reset(); }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.textContent = 'Enter a valid email address.'; return; }
+    btn.disabled = true; msg.textContent = 'Signing you up…';
+    const body = new URLSearchParams({
+      email,
+      source: 'sockware.ca',
+      form: 'release-signup',
+      page: location.href,
+      referrer: document.referrer || '',
+      submitted_at: new Date().toISOString()
+    });
+    try {
+      const r = await fetch(ZAP_HOOK, { method: 'POST', body });
+      if (!r.ok) throw new Error(r.status);
+      msg.textContent = "You're on the list."; form.reset();
+    } catch (err) {
+      msg.textContent = 'Something went wrong. Please try again.';
+    } finally { btn.disabled = false; }
   });
 })();
 </script>
