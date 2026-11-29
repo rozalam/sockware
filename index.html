@@ -233,6 +233,16 @@
   .btn-steam:active{filter:drop-shadow(0 0 0 #000)}
   .steam-ico{width:44px;height:44px;flex:none;border-radius:50%;box-shadow:0 0 0 3px #fff}
   @media (max-width:560px){.btn-steam .btn-face{font-size:14px;padding:16px 22px 15px 16px;gap:12px;text-align:left}.steam-ico{width:36px;height:36px}}
+
+  /* hero fit: keep the Steam CTA above the fold */
+  .hero{padding-top:clamp(64px,9vh,96px);padding-bottom:clamp(56px,8vh,96px)}
+  .lockup{width:min(clamp(84px,8vw,130px),13vh)}
+  .hero-text{margin-top:clamp(14px,2.5vh,36px)}
+  .model{max-width:620px;height:clamp(180px,30vh,360px);margin-top:clamp(4px,1vh,14px)}
+  .hero .sub{margin-top:clamp(8px,1.6vh,22px)}
+  .btn-steam{margin-top:clamp(16px,3vh,34px)}
+  .scroll-line{bottom:18px;height:40px}
+  @media (max-width:860px){ .hero{padding-top:58px} .model{height:clamp(160px,26vh,300px)} }
 </style>
 </head>
 <body>
