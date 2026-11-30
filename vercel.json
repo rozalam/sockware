@@ -1,0 +1,6 @@
+{
+  "redirects": [
+    { "source": "/notify-me", "destination": "/", "permanent": false },
+    { "source": "/notify-me/", "destination": "/", "permanent": false }
+  ]
+}
