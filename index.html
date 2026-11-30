@@ -247,7 +247,7 @@
   /* Instagram link under the 3D title */
   .ig-link{display:inline-flex;align-items:center;gap:8px;margin-top:clamp(4px,1vh,10px);font-size:12px;letter-spacing:.12em;color:var(--dim);text-decoration:none;transition:color .25s}
   .ig-link:hover,.ig-link:focus-visible{color:var(--red)}
-  .ig-ico{display:none;width:22px;height:22px}
+  .ig-ico{display:inline-block;flex:none;width:22px;height:22px;background:currentColor;-webkit-mask:url(/instagram-icon.png) center/contain no-repeat;mask:url(/instagram-icon.png) center/contain no-repeat}
 
   /* ---- smooth, vertical-only scrolling (esp. touch devices) ---- */
   html,body{overflow-x:clip;max-width:100%;overscroll-behavior:none}
