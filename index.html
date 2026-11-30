@@ -243,6 +243,11 @@
   .btn-steam{margin-top:clamp(16px,3vh,34px)}
   .scroll-line{bottom:18px;height:40px}
   @media (max-width:860px){ .hero{padding-top:58px} .model{height:clamp(160px,26vh,300px)} }
+
+  /* Instagram link under the 3D title */
+  .ig-link{display:inline-flex;align-items:center;gap:8px;margin-top:clamp(4px,1vh,10px);font-size:12px;letter-spacing:.12em;color:var(--dim);text-decoration:none;transition:color .25s}
+  .ig-link:hover,.ig-link:focus-visible{color:var(--red)}
+  .ig-ico{display:none;width:22px;height:22px}
 </style>
 </head>
 <body>
@@ -275,6 +280,9 @@
         <!-- 3D title: Ranko the Reptile (rendered with three.js, model embedded below) -->
         <h1 class="sr-only">Ranko the Reptile</h1>
         <div id="model" class="model" aria-hidden="true"></div>
+        <a class="ig-link mono" href="https://www.instagram.com/iworesocksforthis/" target="_blank" rel="noopener" aria-label="SockWare on Instagram (@iworesocksforthis)">
+          <span class="ig-ico" aria-hidden="true"></span><span>@iworesocksforthis</span>
+        </a>
         <p class="sub">An elite society is plotting mind-control upon the masses. Your name is Ranko, the protector of the Kronus Cube. Defeat anything that comes in your way.</p>
         <a class="btn-16 btn-steam" href="#signup" id="steam-cta">
           <span class="btn-face"><img src="/steam-logo.png" alt="" width="44" height="44" class="steam-ico">Notify me when available on Steam</span>
