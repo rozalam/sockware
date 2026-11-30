@@ -210,7 +210,7 @@
 
   /* ---------- responsive ---------- */
   @media (max-width:860px){
-    header{justify-content:center;padding:18px var(--gutter)}
+    header{justify-content:center;padding:12px var(--gutter)}
     header > a{display:none}
     header nav{display:flex;gap:28px;font-size:13px;letter-spacing:.08em}
     .clip .paper,.clip .label{grid-column:1 / -1 !important;order:0 !important}
@@ -250,7 +250,7 @@
   .ig-ico{display:none;width:22px;height:22px}
 
   /* ---- smooth, vertical-only scrolling (esp. touch devices) ---- */
-  html,body{overflow-x:clip;max-width:100%;overscroll-behavior-x:none}
+  html,body{overflow-x:clip;max-width:100%;overscroll-behavior:none}
   @supports not (overflow:clip){html,body{overflow-x:hidden}}
   html{touch-action:pan-y pinch-zoom;-webkit-text-size-adjust:100%}
   .hero{min-height:100svh}
@@ -264,7 +264,7 @@
   /* full-screen blended scanline overlay is expensive to composite while scrolling on phones */
   @media (hover:none),(max-width:860px){
     body::after{mix-blend-mode:normal;opacity:.6}
-    header{-webkit-transform:translateZ(0);transform:translateZ(0)}
+    header{padding-top:max(12px,env(safe-area-inset-top));padding-bottom:12px;background:linear-gradient(#000 55%,transparent)}
   }
 </style>
 </head>
